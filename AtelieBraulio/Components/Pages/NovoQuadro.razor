@@ -52,21 +52,17 @@
             mensagemErro = null;
             var arquivo = e.File;
 
-            // Celular passa de 10MB fácil, subi pra 20MB
-            if (arquivo.Size > 20 * 1024 * 1024)
-            {
-                mensagemErro = "Foto muito grande, tira uma foto menor ou escolhe outra.";
-                return;
-            }
+            // Redimensiona pra 1200px, já resolve o travamento do celular
+            var imagemReduzida = await arquivo.RequestImageFileAsync(arquivo.ContentType, 1200, 1200);
 
             nomeArquivo = Guid.NewGuid().ToString() + Path.GetExtension(arquivo.Name);
-            tipoFoto = arquivo.ContentType;
+            tipoFoto = imagemReduzida.ContentType;
 
             using var ms = new MemoryStream();
-            await arquivo.OpenReadStream(maxAllowedSize: 20 * 1024 * 1024).CopyToAsync(ms);
+            await imagemReduzida.OpenReadStream(maxAllowedSize: 5 * 1024 * 1024).CopyToAsync(ms);
             dadosFoto = ms.ToArray();
 
-            novo.Imagem = $"data:{arquivo.ContentType};base64,{Convert.ToBase64String(dadosFoto)}";
+            novo.Imagem = $"data:{tipoFoto};base64,{Convert.ToBase64String(dadosFoto)}";
         }
         catch (Exception ex)
         {

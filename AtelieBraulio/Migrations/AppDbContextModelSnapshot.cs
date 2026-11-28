@@ -22,6 +22,9 @@ namespace AtelieBraulio.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("CidadeVenda")
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("Descricao")
                         .IsRequired()
                         .HasColumnType("TEXT");
@@ -37,6 +40,9 @@ namespace AtelieBraulio.Migrations
                     b.Property<string>("Titulo")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<bool>("Vendido")
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 

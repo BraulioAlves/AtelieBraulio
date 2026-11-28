@@ -8,6 +8,8 @@ public class Quadro
     public string Descricao { get; set; } = "";
     public string Imagem { get; set; } = "";
     public string Preco { get; set; } = "";
+    public bool Vendido { get; set; } = false;
+    public string? CidadeVenda { get; set; }
 }
 
 public class GaleriaService

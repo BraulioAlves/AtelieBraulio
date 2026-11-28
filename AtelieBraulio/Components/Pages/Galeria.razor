@@ -37,7 +37,12 @@
                                     <button @onclick="() => Excluir(q)"
                                             style="flex: 1; background: #DC3545; color: white; border: none; padding: 8px; border-radius: 6px; font-weight: bold; cursor: pointer;">🗑️
                                         Excluir</button>
+                                        <button @onclick="() => MarcarVendido(q)"
+                                                style="flex: 1; background: #28A745; color: white; border: none; padding: 8px; border-radius: 6px; font-weight: bold; cursor: pointer;">
+                                            ✅ Vendido
+                                        </button>
                                     </div>
+                                    
                                 }
                             }
                         </div>
@@ -78,6 +83,14 @@
         editandoId = null;
     }
 
+
+
+    void MarcarVendido(Quadro q)
+    {
+        q.Vendido = true;
+        q.CidadeVenda = "Araxa";
+        Servico.AtualizarPreco(q); StateHasChanged();
+    }
     void Excluir(Quadro q)
     {
         Servico.RemoverQuadro(q);

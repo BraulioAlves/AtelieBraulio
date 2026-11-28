@@ -1,10 +1,33 @@
 ﻿@page "/vendidos"
+@inject GaleriaService Servico
 
 <h3>Quadros Já Vendidos</h3>
 <p>Esses já encontraram um novo lar! ❤️</p>
 <p>Quer o seu? Peça uma encomenda igual ou parecida!</p>
-<ul>
-    <li>Natureza Morta - Uvas e Vinho - vendido para Uberlândia</li>
-    <li>Paisagem - Ipê Amarelo - vendido para Araxá</li>
-    <li>Adicione aqui os que você já vendeu!</li>
-</ul>
+
+@if (vendidos.Count == 0)
+{
+    <p>Nenhum quadro vendido ainda.</p>
+}
+else
+{
+    <div style="display:flex; flex-wrap:wrap; gap:15px;">
+        @foreach (var q in vendidos)
+    {
+            <div class="card" style="padding:10px; width:250px;">
+                <img src="@q.Imagem" />
+                <p><b>@q.Titulo</b></p>
+                <p>Vendido para @q.CidadeVenda ❤️</p>
+            </div>
+        }
+    </div>
+}
+
+@code {
+    List<Quadro> vendidos = new();
+
+    protected override void OnInitialized()
+    {
+        vendidos = Servico.Quadros.Where(q => q.Vendido).ToList();
+    }
+}

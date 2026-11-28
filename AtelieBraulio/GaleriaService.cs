@@ -29,7 +29,7 @@ public class GaleriaService
             db.Quadros.AddRange(
                 new Quadro { Titulo = "Natureza Morta - Vinho", Descricao = "Uvas e vinho em óleo sobre tela", Imagem = "images/vinho-vermelho.jpeg", Preco = "R$ 1.200,00" },
                 new Quadro { Titulo = "Paisagem - Ipê amarelo", Descricao = "Ipê amarelo de Minas Gerais", Imagem = "images/ipe-paisagem.jpeg", Preco = "R$ 1.500,00" },
-                new Quadro { Titulo = "Natureza Morta - Flores", Descricao = "Flores do campo", Imagem = "images/vinho-azul.jpeg", Preco = "R$ 900,00" }
+                new Quadro { Titulo = "Natureza Morta - Banquete", Descricao = "O grande banquete de frutas", Imagem = "images/vinho-azul.jpeg", Preco = "R$ 900,00" }
             );
             db.SaveChanges();
         }

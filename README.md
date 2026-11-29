@@ -11,7 +11,8 @@ Site real e funcionando para um ateliê, feito para mostrar os trabalhos, facili
 - Carregamento rápido e fácil de navegar
 
 ### Tecnologias usadas
-- HTML, CSS e JavaScript
+- Blazor / C# com .NET
+- HTML e CSS
 - Hospedado na Render
 
 ### Pra quem serve esse tipo de site?

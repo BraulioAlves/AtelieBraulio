@@ -9,6 +9,16 @@
 <p>Título:</p>
 <input @bind="novo.Titulo" style="width: 100%; padding: 8px;" placeholder="Ex: Ipê roxo" />
 
+<p>Categoria:</p>
+<select @bind="novo.Categoria" style="width: 100%; padding: 8px;">
+    <option value="">Selecione uma categoria</option>
+    <option value="Pintura Oleo Sobre Tela">Pintura Oleo Sobre Tela</option>
+    <option value="Retrato Preto e branco">Retrato Preto e branco</option>
+    <option value="Retrato Colorido">Retrato Colorido</option>
+    <option value="Pintura Oleo Sobre Papel">Natureza Morta</option>
+    <option value="Outros">Outros</option>
+</select>
+
 <p>Descrição:</p>
 <input @bind="novo.Descricao" style="width: 100%; padding: 8px;" placeholder="Ex: Óleo sobre tela 50x70" />
 

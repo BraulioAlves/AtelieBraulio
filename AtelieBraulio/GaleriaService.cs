@@ -5,6 +5,7 @@ public class Quadro
 {
     public int Id { get; set; }
     public string Titulo { get; set; } = "";
+    public string Categoria { get; set; } = "";
     public string Descricao { get; set; } = "";
     public string Imagem { get; set; } = "";
     public string Preco { get; set; } = "";
@@ -27,9 +28,10 @@ public class GaleriaService
         if (!db.Quadros.Any())
         {
             db.Quadros.AddRange(
-                new Quadro { Titulo = "Natureza Morta - Vinho", Descricao = "Uvas e vinho em óleo sobre tela", Imagem = "images/vinho-vermelho.jpeg", Preco = "R$ 1.200,00" },
-                new Quadro { Titulo = "Paisagem - Ipê amarelo", Descricao = "Ipê amarelo de Minas Gerais", Imagem = "images/ipe-paisagem.jpeg", Preco = "R$ 1.500,00" },
-                new Quadro { Titulo = "Natureza Morta - Banquete", Descricao = "O grande banquete de frutas", Imagem = "images/vinho-azul.jpeg", Preco = "R$ 900,00" }
+                new Quadro { Titulo = "Natureza Morta - Vinho",Categoria = "Pintura Oleo Sobre Tela",
+                 Descricao = "Uvas e vinho em óleo sobre tela", Imagem = "images/vinho-vermelho.jpeg", Preco = "R$ 1.200,00" },
+                new Quadro { Titulo = "Paisagem - Ipê amarelo", Categoria = "Pintura Oleo Sobre Tela", Descricao = "Ipê amarelo de Minas Gerais", Imagem = "images/ipe-paisagem.jpeg", Preco = "R$ 1.500,00" },
+                new Quadro { Titulo = "Natureza Morta - Banquete", Categoria = "Pintura Oleo Sobre Tela", Descricao = "O grande banquete de frutas", Imagem = "images/vinho-azul.jpeg", Preco = "R$ 900,00" }
             );
             db.SaveChanges();
         }

@@ -22,6 +22,10 @@ namespace AtelieBraulio.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("INTEGER");
 
+                    b.Property<string>("Categoria")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
                     b.Property<string>("CidadeVenda")
                         .HasColumnType("TEXT");
 
